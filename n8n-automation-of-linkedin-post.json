@@ -1,0 +1,208 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "134bH4gH2nQiEIFgtQU_u2kQPgUeIjif83tqjavv6W1Q",
+          "mode": "list",
+          "cachedResultName": "Social Media workflow",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/134bH4gH2nQiEIFgtQU_u2kQPgUeIjif83tqjavv6W1Q/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/134bH4gH2nQiEIFgtQU_u2kQPgUeIjif83tqjavv6W1Q/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -368,
+        -48
+      ],
+      "id": "6bb15d78-46ba-462d-abe4-3c6bf409dee7",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "ltVs9TLPA7kgBTNs",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Summarize this data in.o few lines like simple and straight: {{ $json.Data }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        -160,
+        -48
+      ],
+      "id": "f316cffc-49ca-4fdd-a6d0-420422d435b4",
+      "name": "Summarize Articles"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -160,
+        160
+      ],
+      "id": "f4997a85-82bd-4110-803f-2f45a6453aee",
+      "name": "OpenAI Model - Article Summarizer",
+      "credentials": {
+        "openAiApi": {
+          "id": "8HxQvhwCbFAIPCts",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Create me simple linkedin Post:\n{{ $json.text }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        272,
+        -48
+      ],
+      "id": "c9d02c7f-b402-49db-90ce-8b7dc604067b",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        272,
+        176
+      ],
+      "id": "511492a3-41cc-4110-8d35-b8ce0d813ce8",
+      "name": "OpenAI Model - Article Summarizer1",
+      "credentials": {
+        "openAiApi": {
+          "id": "8HxQvhwCbFAIPCts",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "person": "ALDNlmgWTs",
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        704,
+        -48
+      ],
+      "id": "d8a31b46-f346-4cbb-8110-21ea3df15e44",
+      "name": "Create a post",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "K0g9J7naL78Vn8rr",
+          "name": "LinkedIn account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Summarize Articles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Model - Article Summarizer": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Summarize Articles",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarize Articles": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Model - Article Summarizer1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Create a post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "6bed53d1-6d89-4649-b33d-ada3763e4b01",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a1ac3839fc74893adbfca847d52b9039918554cdc50dbe67d49c66c692d36dcd"
+  },
+  "id": "wnYPvB2ohVzZhqtg",
+  "tags": []
+}
